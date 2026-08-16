@@ -1,5 +1,5 @@
-import { Landing } from "@/components/Landing";
+import { HomeExperience } from "@/components/HomeExperience";
 
-export default function CsHome() {
-  return <Landing locale="cs" />;
+export default function Page() {
+  return <HomeExperience locale="cs" />;
 }

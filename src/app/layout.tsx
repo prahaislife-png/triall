@@ -1,41 +1,41 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { Caveat, Newsreader } from "next/font/google";
 import "./globals.css";
-import { site } from "@/lib/site";
+import "./editorial.css";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin", "latin-ext"],
+  weight: ["200", "300", "400", "700", "800"],
+  style: ["normal", "italic"],
 });
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const hand = Caveat({
+  variable: "--font-hand",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600"],
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://chata.book"),
   title: {
-    default: `${site.name} — ${site.tagline}`,
-    template: `%s · ${site.name}`,
+    default: "CHATA — The Czech art of leaving the city",
+    template: "%s · CHATA",
   },
   description:
-    "A premium Prague playbook: the invisible rules of money, food, walking, and time in the city. Digital edition in English and Czech.",
+    "Not a cabin catalog. A field book on how Czechs actually leave the city. Digital edition in English and Czech.",
+  icons: { icon: "/favicon.svg" },
   openGraph: {
-    title: `${site.name} — ${site.tagline}`,
-    description: "Not a top-10 list. A story that teaches you how Prague actually plays.",
-    images: ["/images/cover-prague-in-check.png"],
+    title: "CHATA — The Czech art of leaving the city",
+    description: "A field book on rest as a craft: wood, water, table, silence.",
+    images: ["/images/cover-chata.png"],
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${outfit.variable} ${cormorant.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-background text-foreground">{children}</body>
+    <html lang="en" className={`${newsreader.variable} ${hand.variable} h-full antialiased`}>
+      <body className="editorial-body min-h-full">{children}</body>
     </html>
   );
 }

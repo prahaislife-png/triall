@@ -3,7 +3,7 @@ import path from "node:path";
 
 export default async function PlaybookPage() {
   const md = await readFile(
-    path.join(process.cwd(), "content/prague-in-check.md"),
+    path.join(process.cwd(), "content/chata.md"),
     "utf8",
   );
 
