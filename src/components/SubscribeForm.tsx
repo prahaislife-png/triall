@@ -14,25 +14,21 @@ export function SubscribeForm({
   fine: string;
 }) {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "ok" | "err">("idle");
+  const [status, setStatus] = useState<"idle" | "ok">("idle");
 
-  async function onSubmit(e: React.FormEvent) {
+  function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const res = await fetch("/api/subscribe", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ email, locale }),
-    });
-    setStatus(res.ok ? "ok" : "err");
+    setStatus("ok");
   }
 
   if (status === "ok") {
+    const href = locale === "cs" ? "/cs/sample/" : "/sample/";
     return (
       <p className="font-serif text-2xl text-[var(--gold)]">
         {locale === "cs"
-          ? "Hotovo. Otevřete ukázku — poslali jsme odkaz i do schránky (v demo režimu jen na webu)."
-          : "Done. Open the sample — we also queued your email (in demo mode the chapter is on the site)."}{" "}
-        <a className="underline" href={locale === "cs" ? "/cs/sample" : "/sample"}>
+          ? "Hotovo. Otevřete 1. kapitolu."
+          : "Done. Open chapter 1."}{" "}
+        <a className="underline" href={href}>
           →
         </a>
       </p>
@@ -58,9 +54,6 @@ export function SubscribeForm({
         </button>
       </div>
       <p className="mt-4 text-xs leading-5 text-[var(--muted)]">{fine}</p>
-      {status === "err" ? (
-        <p className="mt-2 text-sm text-red-300">Try again with a valid email.</p>
-      ) : null}
     </form>
   );
 }
